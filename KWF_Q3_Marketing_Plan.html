@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>King Williams' Factory — خطة التسويق Q3 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brown:#1C1410;
+  --brown-deep:#100c09;
+  --gold:#C49A3C;
+  --gold-bright:#E0B85C;
+  --cream:#F5EDD6;
+  --cream-dim:#d8cdaa;
+  --line:rgba(196,154,60,0.22);
+  --serif:'Cormorant Garamond', serif;
+  --sans:'Tajawal', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--brown);
+  color:var(--cream);
+  font-family:var(--sans);
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* wood grain ambient texture */
+.grain-bg{
+  position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.05;
+  background-image:repeating-linear-gradient(95deg, transparent 0px, transparent 2px, var(--gold) 2px, transparent 4px, transparent 90px, var(--gold) 92px, transparent 94px, transparent 160px);
+  mix-blend-mode:overlay;
+}
+.vignette{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:radial-gradient(circle at 50% 0%, transparent 0%, rgba(0,0,0,0.35) 100%);
+}
+
+/* ===== layout shell ===== */
+.shell{ display:flex; min-height:100vh; position:relative; z-index:1;}
+.sidebar{
+  width:280px; flex-shrink:0;
+  position:sticky; top:0; height:100vh;
+  padding:36px 28px;
+  border-left:1px solid var(--line);
+  display:flex; flex-direction:column; gap:8px;
+  background:linear-gradient(180deg, rgba(28,20,16,0.9), rgba(16,12,9,0.96));
+  z-index:50;
+}
+.brand{
+  font-family:var(--serif); font-weight:600; font-size:1.5rem; color:var(--cream);
+  letter-spacing:0.5px; line-height:1.25; margin-bottom:4px;
+}
+.brand span{ color:var(--gold); display:block; font-size:0.95rem; font-weight:500; font-family:var(--sans); letter-spacing:2px; margin-top:6px; text-transform:uppercase;}
+.sidebar-sub{ font-size:0.78rem; color:var(--cream-dim); margin-bottom:28px; letter-spacing:0.5px;}
+
+.navlist{ list-style:none; display:flex; flex-direction:column; gap:2px; overflow-y:auto; flex:1;}
+.navlist a{
+  display:flex; align-items:center; gap:12px;
+  color:var(--cream-dim); text-decoration:none; font-size:0.86rem;
+  padding:10px 12px; border-radius:6px; position:relative;
+  transition:color .25s, background .25s;
+  border-right:2px solid transparent;
+}
+.navlist a .num{ font-family:var(--serif); font-size:0.8rem; color:var(--gold); opacity:0.7; width:20px;}
+.navlist a:hover{ color:var(--cream); background:rgba(196,154,60,0.06);}
+.navlist a.active{ color:var(--cream); background:rgba(196,154,60,0.1); border-right-color:var(--gold);}
+.navlist a.active .num{ opacity:1;}
+
+.sidebar-foot{ padding-top:18px; border-top:1px solid var(--line); font-size:0.72rem; color:var(--cream-dim); line-height:1.6;}
+.sidebar-foot b{ color:var(--gold); font-weight:600;}
+
+.main{ flex:1; min-width:0; }
+section{ padding:110px 64px; position:relative; border-bottom:1px solid var(--line); }
+section:last-child{ border-bottom:none; }
+.section-inner{ max-width:980px; margin:0 auto; }
+
+.eyebrow{ font-size:0.78rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:14px; display:flex; align-items:center; gap:12px;}
+.eyebrow::before{ content:''; width:30px; height:1px; background:var(--gold);}
+h1.hero-title{ font-family:var(--serif); font-size:4.4rem; font-weight:600; line-height:1.05; color:var(--cream); margin-bottom:22px;}
+h1.hero-title em{ color:var(--gold); font-style:italic; display:block;}
+h2.sec-title{ font-family:var(--serif); font-size:2.6rem; font-weight:600; color:var(--cream); margin-bottom:8px;}
+h3.sub-title{ font-family:var(--serif); font-size:1.5rem; font-weight:600; color:var(--gold-bright); margin:34px 0 14px;}
+p.lead{ font-size:1.05rem; color:var(--cream-dim); line-height:1.9; max-width:680px;}
+p.body-text{ font-size:0.95rem; color:var(--cream-dim); line-height:2; margin-bottom:14px;}
+
+/* reveal-on-scroll */
+.reveal{ opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s ease;}
+.reveal.in{ opacity:1; transform:translateY(0);}
+
+/* ===== HERO ===== */
+#hero{ min-height:100vh; display:flex; align-items:center; padding:0 64px; }
+.hero-wrap{ max-width:760px; }
+.hero-meta{ display:flex; gap:28px; margin-top:36px; flex-wrap:wrap;}
+.hero-meta div{ font-size:0.8rem; color:var(--cream-dim);}
+.hero-meta b{ display:block; color:var(--gold-bright); font-family:var(--serif); font-size:1.1rem; font-weight:600; margin-bottom:2px;}
+.hero-quote{ margin-top:48px; font-family:var(--serif); font-style:italic; font-size:1.15rem; color:var(--cream-dim); border-right:2px solid var(--gold); padding-right:18px;}
+.scroll-cue{ position:absolute; bottom:40px; right:64px; display:flex; flex-direction:column; align-items:center; gap:8px; color:var(--cream-dim); font-size:0.72rem; letter-spacing:2px;}
+.scroll-line{ width:1px; height:50px; background:linear-gradient(180deg, var(--gold), transparent); animation:scrollpulse 2s infinite;}
+@keyframes scrollpulse{ 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+
+/* hero CNC ring */
+.hero-ring-wrap{ position:absolute; left:64px; top:50%; transform:translateY(-50%); width:340px; height:340px; display:none;}
+@media(min-width:1300px){ .hero-ring-wrap{ display:block; } }
+.hero-ring-wrap svg{ width:100%; height:100%; }
+.ring-track{ fill:none; stroke:rgba(196,154,60,0.12); stroke-width:1; }
+.ring-prog{ fill:none; stroke:var(--gold); stroke-width:1.6; stroke-linecap:round; transform-origin:50% 50%; transform:rotate(-90deg); }
+.ring-center-text{ font-family:var(--serif); }
+
+/* ===== KPI grid ===== */
+.kpi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); margin-top:30px; border:1px solid var(--line);}
+.kpi-month{ background:var(--brown); padding:26px 22px; }
+.kpi-month h4{ font-family:var(--sans); font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:18px;}
+.kpi-row{ display:flex; justify-content:space-between; align-items:baseline; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.04); font-size:0.8rem;}
+.kpi-row:last-child{ border-bottom:none;}
+.kpi-row .lbl{ color:var(--cream-dim); }
+.kpi-row .val{ font-family:var(--serif); font-weight:600; color:var(--cream); font-size:0.95rem; text-align:left; }
+
+/* counters */
+.counter-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:36px; }
+.counter-card{ text-align:center; padding:28px 12px; border:1px solid var(--line); border-radius:4px; background:rgba(196,154,60,0.03);}
+.counter-num{ font-family:var(--serif); font-size:2.6rem; font-weight:600; color:var(--gold-bright); line-height:1;}
+.counter-lbl{ font-size:0.74rem; color:var(--cream-dim); margin-top:10px; letter-spacing:0.5px;}
+
+/* challenge cards */
+.challenge-grid{ display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:34px; }
+.challenge-card{ border:1px solid var(--line); padding:30px; position:relative; background:rgba(0,0,0,0.15); border-radius:2px;}
+.challenge-card .tag{ font-size:0.7rem; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:12px; }
+.challenge-card h4{ font-family:var(--serif); font-size:1.3rem; color:var(--cream); margin-bottom:12px; font-weight:600;}
+.challenge-card ul{ margin-top:14px; padding-right:18px; }
+.challenge-card li{ font-size:0.86rem; color:var(--cream-dim); line-height:1.8; margin-bottom:8px;}
+.challenge-card li b{ color:var(--cream); }
+
+/* bars */
+.bar-list{ margin-top:28px; display:flex; flex-direction:column; gap:18px;}
+.bar-item .bar-top{ display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:7px; color:var(--cream); }
+.bar-item .bar-top .pct{ font-family:var(--serif); color:var(--gold-bright); font-weight:600;}
+.bar-track{ height:8px; background:rgba(255,255,255,0.06); border-radius:4px; overflow:hidden; }
+.bar-fill{ height:100%; background:linear-gradient(90deg, var(--gold), var(--gold-bright)); width:0%; border-radius:4px; transition:width 1.4s cubic-bezier(.22,1,.36,1); }
+.bar-note{ font-size:0.76rem; color:var(--cream-dim); margin-top:6px;}
+
+/* funnel */
+.funnel{ display:flex; flex-direction:column; gap:14px; margin-top:30px; align-items:center; }
+.funnel-step{ width:100%; padding:18px 26px; border:1px solid var(--line); text-align:center; position:relative; background:rgba(196,154,60,0.04); }
+.funnel-step:nth-child(1){ max-width:100%; }
+.funnel-step:nth-child(2){ max-width:80%; }
+.funnel-step:nth-child(3){ max-width:60%; }
+.funnel-step .ftag{ font-size:0.7rem; letter-spacing:2px; color:var(--gold); margin-bottom:6px; }
+.funnel-step h5{ font-family:var(--serif); font-size:1.1rem; color:var(--cream); margin-bottom:5px; }
+.funnel-step p{ font-size:0.8rem; color:var(--cream-dim); }
+
+/* table */
+.tbl-wrap{ overflow-x:auto; margin-top:24px; border:1px solid var(--line); }
+table{ width:100%; border-collapse:collapse; font-size:0.84rem; }
+th{ background:rgba(196,154,60,0.08); color:var(--gold-bright); text-align:right; padding:13px 16px; font-weight:600; font-family:var(--sans); font-size:0.78rem; letter-spacing:0.5px; border-bottom:1px solid var(--line);}
+td{ padding:12px 16px; color:var(--cream-dim); border-bottom:1px solid rgba(255,255,255,0.04); }
+tr:last-child td{ border-bottom:none; }
+tr:hover td{ background:rgba(196,154,60,0.04); color:var(--cream); }
+
+/* budget donut */
+.budget-flex{ display:flex; gap:50px; align-items:center; margin-top:30px; flex-wrap:wrap; }
+.donut-wrap{ position:relative; width:230px; height:230px; flex-shrink:0; }
+.donut-center{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.donut-center .big{ font-family:var(--serif); font-size:1.8rem; color:var(--gold-bright); font-weight:600;}
+.donut-center .small{ font-size:0.68rem; color:var(--cream-dim); letter-spacing:1px; margin-top:2px;}
+.legend{ flex:1; min-width:240px; display:flex; flex-direction:column; gap:13px;}
+.legend-item{ display:flex; align-items:center; gap:12px; font-size:0.85rem; }
+.legend-dot{ width:11px; height:11px; border-radius:50%; flex-shrink:0; }
+.legend-item .lname{ color:var(--cream); flex:1;}
+.legend-item .lpct{ font-family:var(--serif); color:var(--gold-bright); font-weight:600; }
+
+/* pillars */
+.pillar-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px; margin-top:30px;}
+.pillar-card{ border:1px solid var(--line); padding:26px; background:rgba(0,0,0,0.15); position:relative; overflow:hidden;}
+.pillar-pct{ position:absolute; top:-10px; left:-10px; font-family:var(--serif); font-size:4.5rem; color:rgba(196,154,60,0.08); font-weight:700; line-height:1;}
+.pillar-card h4{ font-family:var(--serif); font-size:1.25rem; color:var(--gold-bright); margin-bottom:6px; font-weight:600; position:relative;}
+.pillar-card .purpose{ font-size:0.8rem; color:var(--cream-dim); margin-bottom:14px; font-style:italic; position:relative;}
+.pillar-card ul{ padding-right:16px; position:relative; }
+.pillar-card li{ font-size:0.82rem; color:var(--cream-dim); margin-bottom:7px; line-height:1.6;}
+.pillar-card .tone{ margin-top:14px; font-size:0.74rem; color:var(--gold); border-top:1px solid var(--line); padding-top:10px; }
+
+/* timeline / weekly flow */
+.timeline{ margin-top:30px; position:relative; padding-right:30px; }
+.timeline::before{ content:''; position:absolute; right:8px; top:6px; bottom:6px; width:1px; background:var(--line); }
+.tl-item{ position:relative; padding-bottom:26px; }
+.tl-item::before{ content:''; position:absolute; right:-26px; top:4px; width:9px; height:9px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 3px rgba(196,154,60,0.15);}
+.tl-day{ font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:4px;}
+.tl-action{ font-size:0.9rem; color:var(--cream); margin-bottom:2px;}
+.tl-meta{ font-size:0.76rem; color:var(--cream-dim); }
+
+/* phase cards */
+.phase-grid{ display:flex; flex-direction:column; gap:0; margin-top:34px; }
+.phase-card{ display:grid; grid-template-columns:90px 1fr; gap:24px; padding:30px 0; border-top:1px solid var(--line); }
+.phase-num{ font-family:var(--serif); font-size:2.6rem; color:rgba(196,154,60,0.35); font-weight:700; }
+.phase-card h4{ font-family:var(--serif); font-size:1.4rem; color:var(--cream); margin-bottom:6px; }
+.phase-card .goal{ font-size:0.85rem; color:var(--gold-bright); margin-bottom:14px; }
+.phase-card ul{ padding-right:18px; columns:2; column-gap:30px; }
+.phase-card li{ font-size:0.82rem; color:var(--cream-dim); margin-bottom:8px; line-height:1.6; break-inside:avoid;}
+
+/* team grid */
+.team-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-top:28px;}
+.team-card{ border:1px solid var(--line); padding:20px; background:rgba(196,154,60,0.03);}
+.team-card .role{ font-family:var(--serif); font-size:1.05rem; color:var(--gold-bright); margin-bottom:8px; font-weight:600;}
+.team-card .resp{ font-size:0.78rem; color:var(--cream-dim); line-height:1.7;}
+
+/* contact / approval */
+.contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:30px; }
+.contact-block{ border:1px solid var(--line); padding:28px; }
+.contact-row{ display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:0.85rem; }
+.contact-row:last-child{ border-bottom:none; }
+.contact-row .k{ color:var(--cream-dim); }
+.contact-row .v{ color:var(--cream); font-family:var(--serif); font-weight:600; }
+
+.sign-block{ border:1px dashed var(--line); padding:28px; text-align:center; }
+.sign-line{ border-bottom:1px solid var(--cream-dim); width:80%; margin:30px auto 8px; height:30px; }
+.sign-label{ font-size:0.76rem; color:var(--cream-dim); }
+
+.closing-quote{ text-align:center; padding:60px 20px; }
+.closing-quote p{ font-family:var(--serif); font-style:italic; font-size:1.7rem; color:var(--gold-bright); max-width:700px; margin:0 auto 16px; line-height:1.5;}
+.closing-quote span{ font-size:0.8rem; letter-spacing:2px; color:var(--cream-dim); text-transform:uppercase; }
+
+.confidential-tag{ position:fixed; top:18px; left:18px; z-index:60; font-size:0.65rem; letter-spacing:2px; color:var(--brown); background:var(--gold); padding:5px 12px; border-radius:2px; font-weight:700; }
+
+::-webkit-scrollbar{ width:7px; }
+::-webkit-scrollbar-track{ background:var(--brown); }
+::-webkit-scrollbar-thumb{ background:var(--gold); border-radius:4px; }
+
+@media(max-width:900px){
+  .sidebar{ display:none; }
+  section{ padding:70px 24px; }
+  h1.hero-title{ font-size:2.6rem; }
+  .kpi-grid, .counter-grid, .challenge-grid, .contact-grid{ grid-template-columns:1fr; }
+  .phase-card{ grid-template-columns:1fr; }
+  .phase-card ul{ columns:1; }
+  .confidential-tag{ display:none; }
+}
+@media(prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="grain-bg"></div>
+<div class="vignette"></div>
+<div class="confidential-tag">CONFIDENTIAL</div>
+
+<div class="shell">
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="brand">King Williams' Factory<span>خطة Q3 2026</span></div>
+    <div class="sidebar-sub">يوليو – سبتمبر 2026 · بإعداد GoodGame Agency</div>
+    <ul class="navlist" id="navlist">
+      <li><a href="#overview" class="num">٠</a></li>
+      <li><a href="#position" class="num">١</a></li>
+      <li><a href="#ads" class="num">٢</a></li>
+      <li><a href="#social" class="num">٣</a></li>
+      <li><a href="#content" class="num">٤</a></li>
+      <li><a href="#design" class="num">٥</a></li>
+      <li><a href="#reporting" class="num">٦</a></li>
+      <li><a href="#phases" class="num">٧</a></li>
+      <li><a href="#team" class="num">٨</a></li>
+      <li><a href="#approval" class="num">٩</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      نسخة <b>1.0</b> — سرّي<br>
+      للاستخدام الداخلي فقط © 2026
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-ring-wrap">
+        <svg viewBox="0 0 200 200">
+          <circle class="ring-track" cx="100" cy="100" r="88"/>
+          <circle class="ring-prog" id="heroRing" cx="100" cy="100" r="88" stroke-dasharray="553" stroke-dashoffset="553"/>
+        </svg>
+      </div>
+      <div class="hero-wrap">
+        <div class="eyebrow">خطة تسويق رقمي تشغيلية</div>
+        <h1 class="hero-title">King Williams' Factory<em>خطة الربع الثالث الرقمية</em></h1>
+        <p class="lead">إستراتيجية كاملة الخدمة — إعلانات مدفوعة، سوشيال ميديا، تصميم، وتقارير — لتأسيس KWF كعلامة النجارة الفاخرة الرائدة رقمياً في مصر خلال يوليو، أغسطس وسبتمبر 2026.</p>
+        <div class="hero-meta">
+          <div><b>3 أشهر</b>يوليو – سبتمبر 2026</div>
+          <div><b>GoodGame Agency</b>الجهة المُعدّة</div>
+          <div><b>4 قنوات</b>Google · Meta · LinkedIn · Social</div>
+        </div>
+        <div class="hero-quote">"إحنا مش بس بنصنع منتجات خشبية — إحنا بنصنع تراث تصميم يدوم."</div>
+      </div>
+      <div class="scroll-cue"><span>اسكرول</span><div class="scroll-line"></div></div>
+    </section>
+
+    <!-- 1. OVERVIEW -->
+    <section id="overview">
+      <div class="section-inner reveal">
+        <div class="eyebrow">القسم الأول</div>
+        <h2 class="sec-title">الأهداف الإستراتيجية</h2>
+        <p class="lead">هذا المستند هو خطة التسويق التشغيلية لـ KWF للربع الثالث 2026، يغطي كل قناة وكل مرحلة عمل — مُصمم ليُستخدم يوميًا من فريق الوكالة والعميل معًا.</p>
+
+        <h3 class="sub-title">الأهداف الخمسة</h3>
+        <div class="challenge-grid">
+          <div class="challenge-card"><div class="tag">الهدف 01</div><h4>بناء الحضور الرقمي</h4><p style="font-size:0.85rem;color:var(--cream-dim)">تأسيس KWF كالعلامة الرائدة في النجارة الفاخرة أونلاين في مصر.</p></div>
+          <div class="challenge-card"><div class="tag">الهدف 02</div><h4>توليد عملاء محتملين مؤهلين</h4><p style="font-size:0.85rem;color:var(--cream-dim)">استهداف المعماريين، المطورين، مصممي الديكور، وأصحاب الثروات العالية.</p></div>
+          <div class="challenge-card"><div class="tag">الهدف 03</div><h4>نمو متابعين السوشيال</h4><p style="font-size:0.85rem;color:var(--cream-dim)">بناء جمهور متفاعل عبر Instagram، Facebook، LinkedIn، وTikTok.</p></div>
+          <div class="challenge-card"><div class="tag">الهدف 04</div><h4>إطلاق الإعلانات المدفوعة</h4><p style="font-size:0.85rem;color:var(--cream-dim)">تشغيل حملات على Google، Meta، وLinkedIn.</p></div>
+        </div>
+
+        <h3 class="sub-title">مؤشرات الأداء الرئيسية — الأهداف الرئيسية لكل شهر</h3>
+        <div class="kpi-grid">
+          <div class="kpi-month">
+            <h4>يوليو — الشهر الأول</h4>
+            <div class="kpi-row"><span class="lbl">عملاء محتملين</span><span class="val">20–40</span></div>
+            <div class="kpi-row"><span class="lbl">تكلفة العميل (CPL)</span><span class="val">&lt;200 ج.م</span></div>
+            <div class="kpi-row"><span class="lbl">ROAS</span><span class="val">3x–4x</span></div>
+            <div class="kpi-row"><span class="lbl">متابعين انستجرام</span><span class="val">+500</span></div>
+            <div class="kpi-row"><span class="lbl">منشورات شهرية</span><span class="val">20</span></div>
+          </div>
+          <div class="kpi-month">
+            <h4>أغسطس — الشهر الثاني</h4>
+            <div class="kpi-row"><span class="lbl">عملاء محتملين</span><span class="val">40–70</span></div>
+            <div class="kpi-row"><span class="lbl">تكلفة العميل (CPL)</span><span class="val">&lt;150 ج.م</span></div>
+            <div class="kpi-row"><span class="lbl">ROAS</span><span class="val">4x–5x</span></div>
+            <div class="kpi-row"><span class="lbl">متابعين انستجرام</span><span class="val">+1,000</span></div>
+            <div class="kpi-row"><span class="lbl">منشورات شهرية</span><span class="val">24</span></div>
+          </div>
+          <div class="kpi-month">
+            <h4>سبتمبر — الشهر الثالث</h4>
+            <div class="kpi-row"><span class="lbl">عملاء محتملين</span><span class="val">70–100+</span></div>
+            <div class="kpi-row"><span class="lbl">تكلفة العميل (CPL)</span><span class="val">&lt;120 ج.م</span></div>
+            <div class="kpi-row"><span class="lbl">ROAS</span><span class="val">5x–6x+</span></div>
+            <div class="kpi-row"><span class="lbl">متابعين انستجرام</span><span class="val">+2,000</span></div>
+            <div class="kpi-row"><span class="lbl">منشورات شهرية</span><span class="val">28</span></div>
+          </div>
+        </div>
+
+        <div class="counter-grid">
+          <div class="counter-card"><div class="counter-num" data-target="100" data-suffix="+">0</div><div class="counter-lbl">عميل محتمل شهريًا بنهاية Q3</div></div>
+          <div class="counter-card"><div class="counter-num" data-target="6" data-suffix="x">0</div><div class="counter-lbl">عائد إعلاني (ROAS) مستهدف</div></div>
+          <div class="counter-card"><div class="counter-num" data-target="3500" data-suffix="">0</div><div class="counter-lbl">زيارة موقع مدفوعة شهريًا</div></div>
+          <div class="counter-card"><div class="counter-num" data-target="5" data-suffix="%+">0</div><div class="counter-lbl">معدّل تفاعل مستهدف</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.5 POSITION -->
+    <section id="position">
+      <div class="section-inner reveal">
+        <div class="eyebrow">القسم 1.5</div>
+        <h2 class="sec-title">نقطة الانطلاق: إحنا فين دلوقتي</h2>
+        <p class="lead">قبل عرض التكتيكات، الشفافية مهمة بخصوص نقطة الانطلاق. KWF بتدخل المجال الرقمي متأخرة عن منافسين، وفيه تحديين أساسيين الخطة دي مبنية للتعامل معاهم بشكل مباشر.</p>
+
+        <div class="challenge-grid">
+          <div class="challenge-card">
+            <div class="tag">تحدي 1.5.1</div>
+            <h4>بداية متأخرة على السوشيال ميديا</h4>
+            <p style="font-size:0.85rem;color:var(--cream-dim)">حضور KWF الحالي على السوشيال محدود مقارنة بمنافسين عندهم سنين من المحتوى وجمهور أكبر — ده عيب حقيقي لكنه قابل للحل، مش قدر محتوم.</p>
+            <ul>
+              <li><b>تركيز إنتاج أقوى في الشهر الأول:</b> أول 4-6 أسابيع تركّز على بناء مكتبة محتوى قوية قبل تسريع الإعلانات</li>
+              <li><b>الجودة قبل السرعة:</b> كل بوست أول لازم يرفع السقف البصري</li>
+              <li><b>الإنتاج هو الرافعة الأساسية:</b> قسم 4 (إنتاج المحتوى) هو الأكثر استهلاكًا للموارد في الشهر الأول</li>
+              <li><b>الإعلانات المدفوعة تغطي الفجوة:</b> بينما السوشيال العضوي يكبر، الإعلانات تحمل عبء الظهور والعملاء المحتملين</li>
+            </ul>
+          </div>
+          <div class="challenge-card">
+            <div class="tag">تحدي 1.5.2</div>
+            <h4>موقع المصنع مقابل مواقع المنافسين</h4>
+            <p style="font-size:0.85rem;color:var(--cream-dim)">مصنع KWF في أبو رواش، بينما منافسين كتير في الشيخ زايد والرحاب — مناطق قريبة من الجمهور المستهدف مباشرة.</p>
+            <ul>
+              <li><b>الحل: التعويض بالمحتوى لا بالانتقال</b> — تحويل موقع المصنع لميزة سرد قصصي</li>
+              <li><b>المصنع نفسه بقى عنصر الجذب:</b> فيديوهات إنتاج عالية الجودة (جولات مصنع، حرفية) بتعمل ميزة لا يقدر المنافسون في الصالات الصغيرة تكرارها</li>
+              <li><b>إحضار تجربة الصالة رقميًا:</b> تصوير منتجات مصقول، عرض 360 درجة، كتالوجات بصرية تفصيلية</li>
+              <li><b>صالة فرعية مُحتملة في شهر 2-3:</b> تُقيَّم كتوصية لـ Q4 لو الميزانية سمحت</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ADS -->
+    <section id="ads">
+      <div class="section-inner reveal">
+        <div class="eyebrow">القسم الثاني</div>
+        <h2 class="sec-title">إستراتيجية الإعلانات الرقمية</h2>
+        <p class="lead">استهداف المستخدمين عالي النية الباحثين فعليًا عن نجارة فاخرة، أثاث مخصص، وميلوورك في مصر — عبر Google، Meta، وLinkedIn.</p>
+
+        <h3 class="sub-title">2.1 — Google Search Ads: هيكل الحملات</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>الحملة</th><th>المجموعات الإعلانية</th><th>% من الميزانية</th><th>نوع المطابقة</th></tr>
+            <tr><td>الوعي بالعلامة</td><td>اسم KWF + الشعار</td><td>15%</td><td>تطابق دقيق + عبارة</td></tr>
+            <tr><td>منتج – أبواب</td><td>أبواب خشبية / فاخرة</td><td>25%</td><td>دقيق + واسع معدّل</td></tr>
+            <tr><td>منتج – أثاث</td><td>أثاث مخصص / ميلوورك</td><td>25%</td><td>دقيق + عبارة</td></tr>
+            <tr><td>B2B / تجاري</td><td>متعهدين / مطورين</td><td>20%</td><td>عبارة + واسع</td></tr>
+            <tr><td>إعادة التهدف</td><td>زوار سابقين</td><td>15%</td><td>دقيق</td></tr>
+          </table>
+        </div>
+
+        <h3 class="sub-title">2.2 — Meta Ads: هيكل القمع التسويقي</h3>
+        <div class="funnel">
+          <div class="funnel-step"><div class="ftag">قمة القمع (TOF)</div><h5>الوصول لجمهور جديد</h5><p>جماهير مشابهة + اهتمامات (ديكور، عقارات) — Reels وفيديو</p></div>
+          <div class="funnel-step"><div class="ftag">وسط القمع (MOF)</div><h5>إعادة تهدف المتفاعلين</h5><p>مشاهدي الفيديو 75%+ وزوار الموقع — كاروسيل مشاريع وشهادات</p></div>
+          <div class="funnel-step"><div class="ftag">قاعدة القمع (BOF)</div><h5>تحويل الزوار</h5><p>نموذج Lead Gen + عرض استشارة مجانية أو كتالوج</p></div>
+        </div>
+
+        <h3 class="sub-title">2.3 — LinkedIn Ads</h3>
+        <p class="body-text">استهداف صناع القرار في المعمار، التطوير العقاري، الضيافة، والتصميم الداخلي للمشاريع التجارية — مديري مشاريع، معماريين، ومسؤولي مشتريات بحجم شركات من 11 إلى 500 موظف.</p>
+
+        <h3 class="sub-title">2.4 — توزيع الميزانية الإعلانية</h3>
+        <div class="budget-flex">
+          <div class="donut-wrap">
+            <svg viewBox="0 0 200 200" width="230" height="230">
+              <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="26"/>
+              <circle id="donutMeta" cx="100" cy="100" r="80" fill="none" stroke="#C49A3C" stroke-width="26" stroke-dasharray="502" stroke-dashoffset="502" transform="rotate(-90 100 100)" stroke-linecap="butt"/>
+              <circle id="donutGoogle" cx="100" cy="100" r="80" fill="none" stroke="#E0B85C" stroke-width="26" stroke-dasharray="502" stroke-dashoffset="502" transform="rotate(-90 100 100)" stroke-linecap="butt"/>
+              <circle id="donutLinked" cx="100" cy="100" r="80" fill="none" stroke="#8a6b2c" stroke-width="26" stroke-dasharray="502" stroke-dashoffset="502" transform="rotate(-90 100 100)" stroke-linecap="butt"/>
+              <circle id="donutDisp" cx="100" cy="100" r="80" fill="none" stroke="#5a4520" stroke-width="26" stroke-dasharray="502" stroke-dashoffset="502" transform="rotate(-90 100 100)" stroke-linecap="butt"/>
+            </svg>
+            <div class="donut-center"><div class="big">100%</div><div class="small">الميزانية الإعلانية</div></div>
+          </div>
+          <div class="legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#5a4520"></div><span class="lname">Display وإعادة التهدف</span><span class="lpct">10%</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#8a6b2c"></div><span class="lname">LinkedIn Ads</span><span class="lpct">15%</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#E0B85C"></div><span class="lname">Google Search Ads</span><span class="lpct">20%</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#C49A3C"></div><span class="lname">Meta (FB+IG) Ads</span><span class="lpct">55%</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SOCIAL -->
+    <section id="social">
+      <div class="section-inner reveal">
+        <div class="eyebrow">القسم الثالث</div>
+        <h2 class="sec-title">إدارة السوشيال ميديا</h2>
+        <p class="lead">السوشيال ميديا هي صوت العلامة اليومي لـ KWF — المكان اللي تتحول فيه الحرفية لثقافة، والمتابعين لعملاء.</p>
+
+        <h3 class="sub-title">3.1 — إستراتيجية المنصات</h3>
+        <div class="bar-list">
+          <div class="bar-item"><div class="bar-top"><span>Instagram — القناة الأساسية</span><span class="pct">5x/أسبوع</span></div><div class="bar-track"><div class="bar-fill" data-pct="100"></div></div></div>
+          <div class="bar-item"><div class="bar-top"><span>Facebook — مجتمع وتعزيز مدفوع</span><span class="pct">4x/أسبوع</span></div><div class="bar-track"><div class="bar-fill" data-pct="80"></div></div></div>
+          <div class="bar-item"><div class="bar-top"><span>TikTok — انتشار فيرالي</span><span class="pct">3x/أسبوع</span></div><div class="bar-track"><div class="bar-fill" data-pct="60"></div></div></div>
+          <div class="bar-item"><div class="bar-top"><span>LinkedIn — مصداقية B2B</span><span class="pct">2x/أسبوع</span></div><div class="bar-track"><div class="bar-fill" data-pct="40"></div></div></div>
+          <div class="bar-item"><div class="bar-top"><span>YouTube — سرد طويل للعلامة</span><span class="pct">2x/شهر</span></div><div class="bar-track"><div class="bar-fill" data-pct="15"></div></div></div>
+        </div>
+
+        <h3 class="sub-title">3.2 — أعمدة المحتوى الخمسة</h3>
+        <div class="pillar-grid">
+          <div class="pillar-card"><div class="pillar-pct">30%</div><h4>قصص الحرفية</h4><div class="purpose">بناء المصداقية وعرض خبرة KWF الحرفية</div><ul><li>محتوى من أرضية المصنع</li><li>تسليط الضوء على الخامات الخام</li><li>فيديوهات العملية الكاملة</li></ul><div class="tone">نغمة: أصيلة، فخورة، تعليمية</div></div>
+          <div class="pillar-card"><div class="pillar-pct">25%</div><h4>عرض المشاريع</h4><div class="purpose">إثبات الحجم والجودة بمشاريع حقيقية</div><ul><li>قبل/بعد — تحويلات دراماتيكية</li><li>عمق المشروع — متحف آتون، فلل</li><li>لقطات تفصيلية للوصلات والتشطيبات</li></ul><div class="tone">نغمة: فاخرة، واثقة</div></div>
+          <div class="pillar-card"><div class="pillar-pct">20%</div><h4>لايف ستايل فاخر</h4><div class="purpose">خلق رغبة طموحة — منتجات KWF بمساحات الأحلام</div><ul><li>تصميمات داخلية منسقة</li><li>لوحات مزاج — خشب مع رخام ونحاس</li><li>محتوى موسمي — رمضان، الأعياد</li></ul><div class="tone">نغمة: طموحة، جمالية</div></div>
+          <div class="pillar-card"><div class="pillar-pct">15%</div><h4>المعرفة الخبيرة</h4><div class="purpose">تموضع KWF كسلطة في النجارة الفاخرة</div><ul><li>أدلة العناية بالخشب</li><li>اتجاهات التصميم الداخلي 2025</li><li>محتوى مقارنة — خشب صلب vs هندسي</li></ul><div class="tone">نغمة: موثوقة وودودة</div></div>
+          <div class="pillar-card" style="grid-column:span 1"><div class="pillar-pct">10%</div><h4>حب العملاء</h4><div class="purpose">دليل اجتماعي — بناء الثقة من تجارب حقيقية</div><ul><li>جرافيكس الشهادات</li><li>لحظات تسليم المشروع</li><li>إعادة نشر محتوى العملاء (UGC)</li></ul><div class="tone">نغمة: دافئة، احتفالية</div></div>
+        </div>
+
+        <h3 class="sub-title">3.3 — سير العمل الأسبوعي</h3>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-day">الأحد</div><div class="tl-action">إرسال بريف المحتوى الأسبوعي للعميل</div><div class="tl-meta">مدير الحساب · 11:00 صباحًا</div></div>
+          <div class="tl-item"><div class="tl-day">الاثنين</div><div class="tl-action">تصوير + كتابة الكابشن لمحتوى الأسبوع</div><div class="tl-meta">فريق الإنتاج والكاتب · نهاية اليوم</div></div>
+          <div class="tl-item"><div class="tl-day">الثلاثاء</div><div class="tl-action">تصميم الجرافيك + تجهيز الريلز</div><div class="tl-meta">المصمم والمونتير · نهاية اليوم</div></div>
+          <div class="tl-item"><div class="tl-day">الأربعاء</div><div class="tl-action">تقديم كل المحتوى للعميل للمراجعة والاعتماد</div><div class="tl-meta">مدير الحساب / العميل · حتى 3:00 مساءً</div></div>
+          <div class="tl-item"><div class="tl-day">الخميس</div><div class="tl-action">إنهاء التعديلات وجدولة المحتوى</div><div class="tl-meta">الفريق الإبداعي · حتى 2:00 مساءً</div></div>
+          <div class="tl-item"><div class="tl-day">الجمعة</div><div class="tl-action">إدارة المجتمع — ردود، رسائل، تعليقات</div><div class="tl-meta">مدير السوشيال · يوميًا</div></div>
+          <div class="tl-item"><div class="tl-day">السبت</div><div class="tl-action">مراجعة الأداء الأسبوعي</div><div class="tl-meta">مدير الحساب · نهاية اليوم</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CONTENT -->
+    <section id="content">
+      <div class="section-inner reveal">
+        <div class="eyebrow">القسم الرابع</div>
+        <h2 class="sec-title">خطة إنتاج المحتوى</h2>
+        <p class="lead">الإنتاج هو أهم خط عمل في الشهر الأول — يحمل وزن أكبر من خطة تسويق نموذجية لإغلاق فجوة السوشيال مع المنافسين والتعويض عن موقع المصنع بسرد بصري قوي.</p>
+
+        <h3 class="sub-title">4.1 — أهداف الإنتاج الشهرية (إجمالي Q3)</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>نوع المحتوى</th><th>يوليو</th><th>أغسطس</th><th>سبتمبر</th><th>إجمالي Q3</th></tr>
+            <tr><td>Instagram Reels</td><td>8</td><td>10</td><td>12</td><td><b style="color:var(--gold-bright)">30</b></td></tr>
+            <tr><td>منشورات ثابتة Instagram</td><td>6</td><td>6</td><td>8</td><td><b style="color:var(--gold-bright)">20</b></td></tr>
+            <tr><td>Stories</td><td>20</td><td>24</td><td>28</td><td><b style="color:var(--gold-bright)">72</b></td></tr>
+            <tr><td>منشورات Facebook</td><td>8</td><td>10</td><td>10</td><td><b style="color:var(--gold-bright)">28</b></td></tr>
+            <tr><td>فيديوهات TikTok</td><td>8</td><td>10</td><td>12</td><td><b style="color:var(--gold-bright)">30</b></td></tr>
+            <tr><td>منشورات LinkedIn</td><td>4</td><td>6</td><td>8</td><td><b style="color:var(--gold-bright)">18</b></td></tr>
+            <tr><td>فيديوهات YouTube</td><td>1</td><td>2</td><td>2</td><td><b style="color:var(--gold-bright)">5</b></td></tr>
+          </table>
+        </div>
+
+        <h3 class="sub-title">4.3 — جدول التصوير الشهري</h3>
+        <div class="phase-grid" style="margin-top:10px;">
+          <div class="phase-card" style="border-top:none; padding-top:0;">
+            <div class="phase-num">01</div>
+            <div><h4>يوليو — تأسيس العلامة</h4><div class="goal">مصنع KWF – أبو رواش</div><p style="font-size:0.85rem;color:var(--cream-dim)">محتوى المصنع، عملية الحرفية، بورتريهات الفريق، لقطات بطولية للمنتج. <b style="color:var(--gold-bright)">يومين تصوير</b> بدل يوم واحد بسبب الحاجة لمكتبة محتوى أولية.</p></div>
+          </div>
+          <div class="phase-card">
+            <div class="phase-num">02</div>
+            <div><h4>أغسطس — توثيق المشروع</h4><div class="goal">موقع العميل (TBD)</div><p style="font-size:0.85rem;color:var(--cream-dim)">قبل/بعد، تركيب على الموقع، جولة العميل.</p></div>
+          </div>
+          <div class="phase-card">
+            <div class="phase-num">03</div>
+            <div><h4>سبتمبر — لايف ستايل ومنتج</h4><div class="goal">استوديو أو مساحة مصممة</div><p style="font-size:0.85rem;color:var(--cream-dim)">لقطات لايف ستايل فاخرة، تصوير تفصيلي بجودة تحريرية.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DESIGN -->
+    <section id="design">
+      <div class="section-inner reveal">
+        <div class="eyebrow">القسم الخامس</div>
+        <h2 class="sec-title">التصميم الجرافيكي والهوية البصرية</h2>
+        <p class="lead">قواعد ثابتة تنطبق على كل قطعة تصميم — بدون استثناءات.</p>
+
+        <h3 class="sub-title">5.2 — قواعد الهوية البصرية</h3>
+        <div class="challenge-grid">
+          <div class="challenge-card">
+            <div class="tag">الألوان</div>
+            <h4>لوحة الألوان الرسمية</h4>
+            <div style="display:flex;gap:12px;margin-top:16px;">
+              <div style="flex:1;text-align:center;"><div style="height:54px;border-radius:4px;background:#1C1410;border:1px solid var(--line);"></div><div style="font-size:0.7rem;margin-top:6px;color:var(--cream-dim)">Deep Brown<br>#1C1410</div></div>
+              <div style="flex:1;text-align:center;"><div style="height:54px;border-radius:4px;background:#C49A3C;"></div><div style="font-size:0.7rem;margin-top:6px;color:var(--cream-dim)">Gold<br>#C49A3C</div></div>
+              <div style="flex:1;text-align:center;"><div style="height:54px;border-radius:4px;background:#F5EDD6;"></div><div style="font-size:0.7rem;margin-top:6px;color:var(--cream-dim)">Cream<br>#F5EDD6</div></div>
+            </div>
+          </div>
+          <div class="challenge-card">
+            <div class="tag">التصوير الفوتوغرافي</div>
+            <h4>القواعد البصرية</h4>
+            <ul>
+              <li><b>خلفيات داكنة وهادئة</b> أو إضاءة طبيعية على خامات خام</li>
+              <li><b>ممنوع</b> الصور الجاهزة (stock) والخلفيات البيضاء</li>
+              <li>علامة مائية شفافة 30% في الزاوية</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-title">5.1 — التسليمات الشهرية</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>التسليم</th><th>يوليو</th><th>أغسطس</th><th>سبتمبر</th></tr>
+            <tr><td>دليل الهوية البصرية</td><td>✓ تسليم</td><td>—</td><td>—</td></tr>
+            <tr><td>نسخ الشعار (أفقي/رأسي/أيقونة)</td><td>✓ تسليم</td><td>—</td><td>—</td></tr>
+            <tr><td>قوالب منشورات (10)</td><td>✓ تسليم</td><td>5 تحديثات</td><td>5 تحديثات</td></tr>
+            <tr><td>كتالوج واتساب</td><td>—</td><td>✓ تسليم</td><td>—</td></tr>
+            <tr><td>موشن جرافيك (شهري)</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. REPORTING -->
+    <section id="reporting">
+      <div class="section-inner reveal">
+        <div class="eyebrow">القسم السادس</div>
+        <h2 class="sec-title">التقارير والتحسين</h2>
+        <p class="lead">قواعد تحدد كيفية اتخاذ القرارات — بدون اختيارات شخصية بدون دعم بيانات.</p>
+
+        <h3 class="sub-title">6.1 — جدول التقارير</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>نوع التقرير</th><th>التكرار</th><th>المستلم</th><th>تاريخ التسليم</th></tr>
+            <tr><td>لقطة سوشيال أسبوعية</td><td>كل اثنين</td><td>داخلي بالوكالة</td><td>الاثنين 10ص</td></tr>
+            <tr><td>تحديث أداء الإعلانات</td><td>كل أسبوعين</td><td>KWF + الوكالة</td><td>1 و15 الشهر</td></tr>
+            <tr><td>تقرير شهري كامل</td><td>شهري</td><td>عميل KWF</td><td>خلال 5 أيام من نهاية الشهر</td></tr>
+            <tr><td>تقرير نهاية Q3</td><td>نهاية سبتمبر</td><td>KWF + الوكالة</td><td>5 أكتوبر</td></tr>
+          </table>
+        </div>
+
+        <h3 class="sub-title">6.3 — قواعد التحسين</h3>
+        <div class="challenge-grid">
+          <div class="challenge-card"><div class="tag">إيقاف الأداء الضعيف</div><h4>أي إعلان بـ CTR &lt;0.5%</h4><p style="font-size:0.85rem;color:var(--cream-dim)">بعد 7 أيام و500+ ظهور، يتم إيقافه واستبداله.</p></div>
+          <div class="challenge-card"><div class="tag">تسريع الأداء القوي</div><h4>أي إعلان بـ ROAS &gt;5x</h4><p style="font-size:0.85rem;color:var(--cream-dim)">يحصل على زيادة ميزانية 20-30% الأسبوع القادم.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PHASES -->
+    <section id="phases">
+      <div class="section-inner reveal">
+        <div class="eyebrow">القسم السابع</div>
+        <h2 class="sec-title">خطة المراحل الثلاثية</h2>
+        <div class="phase-grid">
+          <div class="phase-card">
+            <div class="phase-num">01</div>
+            <div>
+              <h4>يوليو — التأسيس</h4>
+              <div class="goal">بناء البنية التحتية بتركيز إنتاجي أعلى من المعتاد</div>
+              <ul>
+                <li>تركيب Meta Pixel وGoogle Tag Manager</li>
+                <li>تدقيق وتوحيد جميع حسابات السوشيال</li>
+                <li>أول تصوير للمصنع</li>
+                <li>تسليم دليل الهوية البصرية</li>
+                <li>إطلاق حملات Google Search</li>
+                <li>إطلاق حملات Meta TOF + BOF</li>
+                <li>نشر أول محتوى — 5 منشورات على الأقل</li>
+              </ul>
+            </div>
+          </div>
+          <div class="phase-card">
+            <div class="phase-num">02</div>
+            <div>
+              <h4>أغسطس — التحسين</h4>
+              <div class="goal">إيقاف ما لا ينجح. مضاعفة ما ينجح</div>
+              <ul>
+                <li>مراجعة بيانات الشهر الأول</li>
+                <li>إيقاف الحملات بـ CTR &lt;0.5%</li>
+                <li>تسريع الحملات الناجحة (+20-30%)</li>
+                <li>إطلاق LinkedIn Ads</li>
+                <li>زيادة وتيرة النشر لـ 24+ منشور</li>
+                <li>تسليم البروفايل النهائي للشركة</li>
+                <li>تصوير ثاني — توثيق مشروع</li>
+              </ul>
+            </div>
+          </div>
+          <div class="phase-card">
+            <div class="phase-num">03</div>
+            <div>
+              <h4>سبتمبر — التوسع</h4>
+              <div class="goal">تسريع كل ما ينجح قبل نهاية الربع</div>
+              <ul>
+                <li>توسيع الاستهداف الجغرافي للإمارات</li>
+                <li>إطلاق Performance Max على Google</li>
+                <li>إطلاق InMail على LinkedIn</li>
+                <li>28+ منشور — أعلى حجم محتوى في الربع</li>
+                <li>إطلاق الفيلم الوثائقي الكامل للمصنع</li>
+                <li>بداية تخطيط Q4</li>
+                <li>تسليم تقرير نهاية Q3 بحلول 5 أكتوبر</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TEAM -->
+    <section id="team">
+      <div class="section-inner reveal">
+        <div class="eyebrow">القسم الثامن</div>
+        <h2 class="sec-title">مسؤوليات الفريق</h2>
+
+        <h3 class="sub-title">8.1 — جانب الوكالة</h3>
+        <div class="team-grid">
+          <div class="team-card"><div class="role">مدير الحساب</div><div class="resp">تواصل العميل، البريفات الأسبوعية، الاعتمادات، التقارير، مكالمات الإستراتيجية</div></div>
+          <div class="team-card"><div class="role">مشتري الإعلانات</div><div class="resp">إعداد حملات Google + Meta + LinkedIn، التحسين، إدارة الميزانية</div></div>
+          <div class="team-card"><div class="role">مدير السوشيال ميديا</div><div class="resp">جدولة المحتوى، إدارة المجتمع، إستراتيجية الهاشتاج، التحليلات</div></div>
+          <div class="team-card"><div class="role">الكاتب</div><div class="resp">كتابة الكابشن لكل المنصات، نسخ الإعلانات، نسخ البريد</div></div>
+          <div class="team-card"><div class="role">المصمم الجرافيكي</div><div class="resp">المنشورات الثابتة، الستوريز، إعلانات إبداعية، مواد العلامة</div></div>
+          <div class="team-card"><div class="role">المخرج الإبداعي</div><div class="resp">مراقبة الجودة الكاملة لكل المخرجات البصرية — اعتماد قبل التسليم</div></div>
+        </div>
+
+        <h3 class="sub-title">8.2 — جانب KWF (مطلوب)</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>المسؤولية</th><th>المسؤول</th><th>التوقيت</th></tr>
+            <tr><td>اعتماد المحتوى</td><td>مسؤول التسويق بـ KWF</td><td>خلال 24 ساعة من التقديم</td></tr>
+            <tr><td>تنسيق الوصول للتصوير</td><td>مدير المصنع</td><td>إشعار مسبق بأسبوع</td></tr>
+            <tr><td>متابعة العملاء المحتملين</td><td>فريق المبيعات</td><td>خلال 2 ساعة من الإشعار</td></tr>
+            <tr><td>حضور مكالمة الإستراتيجية الشهرية</td><td>صانع القرار بـ KWF</td><td>آخر أسبوع من كل شهر</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. APPROVAL -->
+    <section id="approval">
+      <div class="section-inner reveal">
+        <div class="eyebrow">القسم التاسع</div>
+        <h2 class="sec-title">اعتماد الخطة</h2>
+        <p class="lead">هذا المستند يتطلب توقيع الطرفين قبل بداية التنفيذ.</p>
+
+        <div class="contact-grid">
+          <div class="contact-block">
+            <h3 class="sub-title" style="margin-top:0;">بيانات التواصل</h3>
+            <div class="contact-row"><span class="k">خط مصر 1</span><span class="v">+2 010 00 266 275</span></div>
+            <div class="contact-row"><span class="k">خط مصر 2</span><span class="v">+2 011 45 553 811</span></div>
+            <div class="contact-row"><span class="k">الإمارات</span><span class="v">+971 566 429 341</span></div>
+            <div class="contact-row"><span class="k">البريد</span><span class="v" style="font-size:0.78rem;">willikwilliams@gmail.com</span></div>
+            <div class="contact-row"><span class="k">العنوان</span><span class="v" style="font-size:0.76rem;">كم 28 طريق القاهرة-اسكندرية الصحراوي، أبو رواش</span></div>
+          </div>
+
+          <div class="sign-block">
+            <div style="font-size:0.78rem;color:var(--gold);letter-spacing:1px;">King Williams' Factory</div>
+            <div class="sign-line"></div>
+            <div class="sign-label">الاسم والتاريخ</div>
+          </div>
+        </div>
+
+        <div class="closing-quote">
+          <p>"إحنا مش بس بنصنع منتجات خشبية — إحنا بنصنع تراث تصميم يدوم."</p>
+          <span>— King Williams' Factory</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+// ===== scroll reveal =====
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+},{threshold:0.12});
+revealEls.forEach(el=>io.observe(el));
+
+// ===== sidebar active link tracking =====
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.navlist a');
+const navObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      navLinks.forEach(l=>l.classList.remove('active'));
+      const active = document.querySelector('.navlist a[href="#'+entry.target.id+'"]');
+      if(active) active.classList.add('active');
+    }
+  });
+},{rootMargin:'-35% 0px -55% 0px'});
+sections.forEach(s=>navObserver.observe(s));
+
+// ===== animated counters =====
+function animateCounter(el){
+  const target = parseFloat(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const duration = 1600;
+  const start = performance.now();
+  function tick(now){
+    const progress = Math.min((now-start)/duration, 1);
+    const eased = 1 - Math.pow(1-progress, 3);
+    const val = Math.floor(eased * target);
+    el.textContent = val.toLocaleString('en-US') + suffix;
+    if(progress < 1) requestAnimationFrame(tick);
+    else el.textContent = target.toLocaleString('en-US') + suffix;
+  }
+  requestAnimationFrame(tick);
+}
+const counterEls = document.querySelectorAll('.counter-num');
+const counterObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ animateCounter(e.target); counterObserver.unobserve(e.target); }
+  });
+},{threshold:0.5});
+counterEls.forEach(el=>counterObserver.observe(el));
+
+// ===== bar fills =====
+const barFills = document.querySelectorAll('.bar-fill');
+const barObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.width = e.target.dataset.pct + '%';
+      barObserver.unobserve(e.target);
+    }
+  });
+},{threshold:0.3});
+barFills.forEach(el=>barObserver.observe(el));
+
+// ===== hero ring fill on load =====
+window.addEventListener('load', ()=>{
+  setTimeout(()=>{
+    const ring = document.getElementById('heroRing');
+    if(ring) ring.style.transition = 'stroke-dashoffset 2s cubic-bezier(.22,1,.36,1)';
+    if(ring) ring.style.strokeDashoffset = 553 * (1-0.42); // arbitrary "progress" visual
+  }, 400);
+});
+
+// ===== budget donut animation (Meta 55%, Google 20%, LinkedIn 15%, Display 10%) =====
+const donutObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const circumference = 502;
+      const segments = [
+        {id:'donutMeta', pct:0.55, rotateStart:0},
+        {id:'donutGoogle', pct:0.20, rotateStart:0.55},
+        {id:'donutLinked', pct:0.15, rotateStart:0.75},
+        {id:'donutDisp', pct:0.10, rotateStart:0.90}
+      ];
+      segments.forEach((seg,i)=>{
+        const el = document.getElementById(seg.id);
+        if(!el) return;
+        const segLen = circumference * seg.pct;
+        const gapBefore = circumference * seg.rotateStart;
+        el.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1) '+(i*150)+'ms';
+        el.setAttribute('stroke-dasharray', segLen + ' ' + (circumference-segLen));
+        el.style.transform = 'rotate(' + (-90 + seg.rotateStart*360) + 'deg)';
+        el.style.transformOrigin = '50% 50%';
+        setTimeout(()=>{ el.style.strokeDashoffset = '0'; }, 50);
+      });
+      donutObserver.unobserve(e.target);
+    }
+  });
+},{threshold:0.3});
+const donutTarget = document.querySelector('.donut-wrap');
+if(donutTarget) donutObserver.observe(donutTarget);
+</script>
+</body>
+</html>
